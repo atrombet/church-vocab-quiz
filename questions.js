@@ -1,7 +1,7 @@
 window.QUIZ_QUESTIONS = [
   {
-    definition: "Set apart.",
-    answer: "Holy",
+    definition: "The willful turning away from God.",
+    answer: "Evil",
   },
   {
     definition: "The act of setting something or someone apart for God.",
@@ -12,12 +12,16 @@ window.QUIZ_QUESTIONS = [
     answer: "Righteousness",
   },
   {
-    definition: "The willful turning away from God.",
-    answer: "Evil",
+    definition: "A unifying statement of belief designed to summarize essential truths and guard against false teachings.",
+    answer: "Creed",
   },
   {
-    definition: "The quality of God and the stuff he produces.",
-    answer: "Good",
+    definition: "Set apart.",
+    answer: "Holy",
+  },
+  {
+    definition: "The process of being made holy.",
+    answer: "Sanctification",
   },
   {
     definition: "Agreeing with God about sin.",
@@ -28,20 +32,16 @@ window.QUIZ_QUESTIONS = [
     answer: "Repentance",
   },
   {
-    definition: "The process of being made holy.",
-    answer: "Sanctification",
+    definition: "A visible sign of a spiritual reality instituted by Christ.",
+    answer: "Sacrament",
+  },
+  {
+    definition: "The quality of God and the stuff he produces.",
+    answer: "Good",
   },
   {
     definition: "God declaring the sinner righteous through Christ.",
     answer: "Justification",
-  },
-  {
-    definition: "A unifying statement of belief designed to summarize essential truths and guard against false teachings.",
-    answer: "Creed",
-  },
-  {
-    definition: "A visible sign of a spiritual reality instituted by Christ.",
-    answer: "Sacrament",
   },
   {
     definition: "Utterly distinct from creation.",

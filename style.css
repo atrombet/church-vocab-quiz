@@ -127,7 +127,7 @@ h2 {
 }
 
 @page {
-  margin: 0.5in;
+  margin: 0.4in;
 }
 
 @media print {
@@ -135,7 +135,8 @@ h2 {
   body {
     background: #ffffff;
     color: #000000;
-    font-size: 11pt;
+    font-size: 9pt;
+    line-height: 1.25;
   }
 
   .container {
@@ -147,13 +148,39 @@ h2 {
     display: none !important;
   }
 
+  .screen {
+    gap: 6pt;
+  }
+
   .score {
-    font-size: 1.5rem;
+    font-size: 13pt;
+    margin: 0;
+  }
+
+  .lead {
+    font-size: 9pt;
+    margin: 0;
+  }
+
+  .review {
+    gap: 4pt;
+    padding-left: 18pt;
   }
 
   .review li {
+    padding-left: 2pt;
     page-break-inside: avoid;
     break-inside: avoid;
+  }
+
+  .review .review-def {
+    margin: 0 0 1pt;
+    font-size: 9pt;
+  }
+
+  .review .review-answer-line {
+    margin: 0;
+    font-size: 9pt;
   }
 }
 
