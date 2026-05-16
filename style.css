@@ -126,12 +126,35 @@ h2 {
   cursor: not-allowed;
 }
 
-.share-status {
-  margin: -8px 0 0;
-  text-align: center;
-  font-size: 0.95rem;
-  color: #047857;
-  font-weight: 500;
+@page {
+  margin: 0.5in;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff;
+    color: #000000;
+    font-size: 11pt;
+  }
+
+  .container {
+    max-width: none;
+    padding: 0;
+  }
+
+  #share-btn {
+    display: none !important;
+  }
+
+  .score {
+    font-size: 1.5rem;
+  }
+
+  .review li {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
 }
 
 .score {

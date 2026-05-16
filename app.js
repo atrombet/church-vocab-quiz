@@ -8,7 +8,6 @@
   const startBtn = document.getElementById("start-btn");
   const nextBtn = document.getElementById("next-btn");
   const shareBtn = document.getElementById("share-btn");
-  const shareStatusEl = document.getElementById("share-status");
   const progressEl = document.getElementById("progress");
   const definitionEl = document.getElementById("definition");
   const optionsEl = document.getElementById("options");
@@ -18,7 +17,6 @@
   let currentIndex = 0;
   let answers = new Array(total).fill(null);
   let correctCount = 0;
-  let shareStatusTimer = null;
 
   function getOptionsForQuestion(i) {
     const correct = questions[i].answer;
@@ -123,49 +121,8 @@
     }
   });
 
-  function buildShareText() {
-    const lines = ["Vocab Quiz — " + correctCount + " / " + total, ""];
-    questions.forEach((q, i) => {
-      const userAnswer = answers[i];
-      const isCorrect = userAnswer === q.answer;
-      lines.push(i + 1 + ". " + q.definition);
-      if (isCorrect) {
-        lines.push("   Correct: " + q.answer);
-      } else {
-        lines.push("   Your answer: " + (userAnswer || "(none)"));
-        lines.push("   Correct: " + q.answer);
-      }
-      lines.push("");
-    });
-    return lines.join("\n").trimEnd();
-  }
-
-  function showShareStatus(message) {
-    shareStatusEl.textContent = message;
-    shareStatusEl.hidden = false;
-    if (shareStatusTimer) clearTimeout(shareStatusTimer);
-    shareStatusTimer = setTimeout(() => {
-      shareStatusEl.hidden = true;
-    }, 2500);
-  }
-
-  shareBtn.addEventListener("click", async () => {
-    const text = buildShareText();
-    const shareData = { title: "Vocab Quiz Results", text };
-    if (navigator.share) {
-      try {
-        await navigator.share(shareData);
-        return;
-      } catch (err) {
-        if (err && err.name === "AbortError") return;
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(text);
-      showShareStatus("Copied to clipboard");
-    } catch (err) {
-      showShareStatus("Couldn't share — try a screenshot");
-    }
+  shareBtn.addEventListener("click", () => {
+    window.print();
   });
 
   showScreen(startScreen);
